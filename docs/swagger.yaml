@@ -1,0 +1,87 @@
+openapi: 3.0.3
+info:
+  title: DID Issuance & Verification Service
+  version: 1.0.0
+  description: W3C DID-inspired backend for DID issuance, resolution, verification, and revocation.
+servers:
+  - url: http://localhost:8080
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        "200":
+          description: Service health status
+  /api/v1/did:
+    post:
+      summary: Create DID
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                subject:
+                  type: string
+                metadata:
+                  type: object
+      responses:
+        "201":
+          description: DID created
+  /api/v1/did/{did_id}:
+    get:
+      summary: Resolve DID
+      parameters:
+        - in: path
+          name: did_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: DID document
+  /api/v1/did/verify:
+    post:
+      summary: Verify signature
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [did, message, signature]
+              properties:
+                did:
+                  type: string
+                message:
+                  type: string
+                signature:
+                  type: string
+      responses:
+        "200":
+          description: Verification result
+  /api/v1/did/{did_id}/revoke:
+    delete:
+      summary: Revoke DID
+      parameters:
+        - in: path
+          name: did_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: DID revoked
+  /api/v1/did/{did_id}/status:
+    get:
+      summary: DID status
+      parameters:
+        - in: path
+          name: did_id
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: DID status
